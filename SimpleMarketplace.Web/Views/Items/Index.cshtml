@@ -1,0 +1,24 @@
+﻿@model List<SimpleMarketplace.Core.Entities.Item>
+
+@{
+    ViewData["Title"] = "Marketplace";
+}
+
+<h1>Simple Marketplace</h1>
+<p><a asp-action="Create" class="btn btn-success">Post a new item</a></p>
+
+<table class="table">
+    <thead><tr><th>Title</th><th>Price</th><th>Posted</th><th>Interests</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var it in Model)
+        {
+            <tr>
+                <td>@it.Title</td>
+                <td>@it.Price.ToString("C")</td>
+                <td>@it.PostedAt.ToLocalTime().ToString("g")</td>
+                <td>@it.Interests?.Count </td>
+                <td><a asp-action="Details" asp-route-id="@it.Id" class="btn btn-link">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

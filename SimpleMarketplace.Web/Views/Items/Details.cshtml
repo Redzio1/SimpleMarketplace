@@ -1,0 +1,21 @@
+﻿@model SimpleMarketplace.Core.Entities.Item
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p><strong>Price:</strong> @Model.Price.ToString("C")</p>
+<p><strong>Posted:</strong> @Model.PostedAt.ToLocalTime()</p>
+
+<form asp-action="ExpressInterest" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-primary">I'm interested</button>
+</form>
+
+<h3>Interested buyers</h3>
+<ul>
+    @foreach (var i in Model.Interests)
+    {
+        <li>@i.BuyerId - @i.ExpressedAt.ToLocalTime()</li>
+    }
+</ul>
+
+<p><a asp-action="Index">Back</a></p>
